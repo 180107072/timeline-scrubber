@@ -7,6 +7,7 @@ import {
   type TimelineState,
   type TimelineStore,
 } from "./store";
+import { useShallow } from "zustand/shallow";
 
 const TimelineContext = createContext<TimelineStore | null>(null);
 
@@ -32,7 +33,7 @@ export function useTimelineStore<T>(selector: (state: TimelineState) => T): T {
   const store = useContext(TimelineContext);
   if (!store)
     throw new Error("useTimelineStore must be used inside TimelineProvider");
-  return useStore(store, selector);
+  return useStore(store, useShallow(selector));
 }
 
 export function useTimelineStoreApi(): TimelineStore {
